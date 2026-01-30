@@ -1,0 +1,36 @@
+- name: Deploy Notes App (Local)
+  hosts: localhost
+  become: yes
+  tasks:
+
+    - name: Create app directory
+      file:
+        path: /opt/notes_app
+        state: directory
+        mode: '0755'
+
+    - name: Copy app.py
+      copy:
+        src: /opt/notes_app/app.py
+        dest: /opt/notes_app/app.py
+
+    - name: Copy db backup script
+      copy:
+        src: /opt/notes_app/db_agent.sh
+        dest: /opt/notes_app/db_agent.sh
+        mode: '0755'
+
+    - name: Copy app service
+      copy:
+        src: /etc/systemd/system/app-agent.service
+        dest: /etc/systemd/system/app-agent.service
+
+    - name: Reload systemd
+      command: systemctl daemon-reexec
+
+    - name: Ensure app service running
+      systemd:
+        name: app-agent
+        state: started
+        enabled: yes
+

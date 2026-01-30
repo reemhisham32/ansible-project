@@ -1,0 +1,12 @@
+[Unit]
+Description=SQLite DB Backup Agent
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/opt/notes_app/db_agent.sh
+Restart=on-failure
+
+[Install]
+WantedBy=multi-user.target
+

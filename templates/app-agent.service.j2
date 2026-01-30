@@ -1,0 +1,13 @@
+[Unit]
+Description=Notes Python App Agent
+After=network.target
+
+[Service]
+User=ec2-user
+WorkingDirectory=/opt/notes_app
+ExecStart=/usr/bin/python3 /opt/notes_app/app.py
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+

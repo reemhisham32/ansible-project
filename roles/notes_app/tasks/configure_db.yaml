@@ -1,0 +1,12 @@
+- name: Create app directory
+  file:
+    path: /opt/notes_app
+    state: directory
+    mode: '0755'
+
+- name: Create backup directory
+  file:
+    path: /opt/notes_app/db_backups
+    state: directory
+    mode: '0755'
+

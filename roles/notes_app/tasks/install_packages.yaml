@@ -1,0 +1,14 @@
+- name: Install Python3, pip, sqlite
+  amazon.aws.amazon_linux:
+    name: "{{ item }}"
+    state: present
+  loop:
+    - python3
+    - python3-pip
+    - sqlite
+
+- name: Install Flask
+  pip:
+    name: flask
+    executable: pip3
+

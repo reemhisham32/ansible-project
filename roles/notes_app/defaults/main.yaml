@@ -1,0 +1,6 @@
+---
+app_dir: /opt/notes_app
+db_file: /opt/notes_app/notes.db
+backup_dir: /opt/notes_app/db_backups
+app_port: 80
+

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Note-Taking App</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        textarea { width: 400px; height: 100px; }
+        button { margin-top: 10px; }
+        .note { margin-bottom: 20px; }
+        .timestamp { color: gray; font-size: 0.9em; }
+    </style>
+</head>
+<body>
+    <h1>Note-Taking App</h1>
+    <form method="post">
+        <textarea name="note" placeholder="Write your note here..."></textarea><br>
+        <button type="submit">Save Note</button>
+    </form>
+    <hr>
+    {% for note, timestamp in notes %}
+    <div class="note">
+        <div class="timestamp">🕒 {{ timestamp }}</div>
+        <div class="content">📌 {{ note }}</div>
+    </div>
+    {% endfor %}
+</body>
+</html>
+

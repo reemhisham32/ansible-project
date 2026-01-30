@@ -1,0 +1,44 @@
+- name: Create app directory
+  file:
+    path: /opt/notes_app
+    state: directory
+    mode: '0755'
+
+- name: Copy Python app
+  copy:
+    src: app.py
+    dest: /opt/notes_app/app.py
+    mode: '0755'
+
+- name: Copy DB agent script
+  copy:
+    src: db_agent.sh
+    dest: /opt/notes_app/db_agent.sh
+    mode: '0755'
+
+- name: Copy app-agent service
+  template:
+    src: app-agent.service.j2
+    dest: /etc/systemd/system/app-agent.service
+
+- name: Copy db-agent service
+  template:
+    src: db-agent.service.j2
+    dest: /etc/systemd/system/db-agent.service
+
+- name: Reload systemd
+  command: systemctl daemon-reload
+
+- name: Enable and start Python app service
+  systemd:
+    name: app-agent
+    enabled: yes
+    state: started
+
+- name: Enable and start DB agent service
+  systemd:
+    name: db-agent
+    enabled: yes
+    state: started
+
+
